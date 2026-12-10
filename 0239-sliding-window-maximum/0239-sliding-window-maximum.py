@@ -1,13 +1,22 @@
-import heapq
-class Solution:
-    def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
-        maxheap = []
+class Solution(object):
+    def maxSlidingWindow(self, nums, k):
+        """
+        :type nums: List[int]
+        :type k: int
+        :rtype: List[int]
+        """
         res = []
-        for i in range(len(nums)):
-            heapq.heappush(maxheap,(-nums[i],i))
-            if i>=k-1:
-                while maxheap[0][1] <= i-k:
-                    heapq.heappop(maxheap)
-                res.append(-1*maxheap[0][0])
+        maxheap = []
+        for i in range(k):
+            heapq.heappush(maxheap, (-nums[i],i))
+        
+        res.append(-maxheap[0][0])
+
+        for i in range(k,len(nums)):
+            while maxheap and maxheap[0][1]<=i-k:
+                heapq.heappop(maxheap)
+            heapq.heappush(maxheap, (-nums[i],i))
+            res.append(-maxheap[0][0])
         return res
+
         

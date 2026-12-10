@@ -1,15 +1,18 @@
-class Solution:
-    def longestConsecutive(self, nums: List[int]) -> int:
-        nums=set(nums)
-        maxLen = 0 
-
+class Solution(object):
+    def longestConsecutive(self, nums):
+        """
+        :type nums: List[int]
+        :rtype: int
+        """
+        maxlen = 0
+        nums = set(nums)
         for num in nums:
-            curnum = num
-            curlen = 1 
-            if curnum-1 not in nums:
-                while curnum+1 in nums:
-                    curnum = curnum+1
-                    curlen+=1
-                maxLen = max(maxLen, curlen)
-        return maxLen
+            curNum = num
+            curLen = 1
+            if curNum-1 not in nums:
+                while curNum+1 in nums:
+                    curNum+=1
+                    curLen+=1
+            maxlen = max(maxlen, curLen)
+        return maxlen
         

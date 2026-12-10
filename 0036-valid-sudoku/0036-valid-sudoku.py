@@ -1,19 +1,22 @@
-class Solution:
-    def isValidSudoku(self, board: List[List[str]]) -> bool:
+class Solution(object):
+    def isValidSudoku(self, board):
+        """
+        :type board: List[List[str]]
+        :rtype: bool
+        """
         rows = defaultdict(set)
         cols = defaultdict(set)
         sq = defaultdict(set)
-        for r in range(9):
-            for c in range(9):
-                if board[r][c]==".":
+        for i in range(9):
+            for j in range(9):
+                if board[i][j]==".":
                     continue
                 else:
-                    val = board[r][c]
-                    if val in rows[r] or val in cols[c] or val in sq[(r//3,c//3)]:
-                        return False 
-                    rows[r].add(val)
-                    cols[c].add(val)
-                    sq[(r//3, c//3)].add(val)
+                    val = board[i][j]
+                    if val in rows[i] or val in cols[j] or val in sq[(i//3, j//3)]:
+                        return False
+                    rows[i].add(val)
+                    cols[j].add(val)
+                    sq[(i//3,j//3)].add(val)
         return True
-
         

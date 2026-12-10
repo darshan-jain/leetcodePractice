@@ -1,18 +1,13 @@
-class Solution(object):
-    def groupAnagrams(self, strs):
-        """
-        :type strs: List[str]
-        :rtype: List[List[str]]
-        """
-        hm = {}
+from collections import defaultdict
+class Solution:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
+        hm = defaultdict(list)
+        res = []
         for word in strs:
-            sword = sorted(word)
-            sword = ''.join(sword)
-            if sword not in hm:
-                hm[sword] = []
+            sword = "".join(sorted(word))
             hm[sword].append(word)
-        ans = []
         for k,v in hm.items():
-            ans.append(v)
+            res.append(v)
+        return res
 
-        return ans
+        

@@ -1,9 +1,10 @@
 class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
         hm = {}
         for i,num in enumerate(nums):
-            if target - num in hm:
-                return [i,hm[target-num]]
-            hm[num] = i 
+            diff = target-num 
+            if diff in hm:
+                return [i,hm[diff]]
+            hm[num]=i
         return [-1,-1]
         

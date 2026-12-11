@@ -5,7 +5,7 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def isBalanced(self, root: Optional[TreeNode]) -> bool:
+    def isBalanced(self, root: TreeNode | None) -> bool:
         if root is None:
             return True
         
@@ -19,7 +19,7 @@ class Solution:
             else:
                 return [max(left[0], right[0])+1, False]
 
+        
+        return helper(root)[1]
 
-        val = helper(root)
-        return val[1]
         

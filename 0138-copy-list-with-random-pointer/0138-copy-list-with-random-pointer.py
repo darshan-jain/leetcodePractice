@@ -12,15 +12,16 @@ class Solution:
         if head is None:
             return None
         oldtonew = {}
-        cur = head 
-        while cur:
-            oldtonew[cur] = Node(cur.val)
-            cur = cur.next 
-        cur = head 
-        while cur:
-            newnode = oldtonew[cur]
-            newnode.next = oldtonew[cur.next] if cur.next in oldtonew else None 
-            newnode.random = oldtonew[cur.random] if cur.random in oldtonew else None
-            cur = cur.next
+        curr = head 
+        while curr:
+            oldtonew[curr] = Node(curr.val)
+            curr = curr.next
+        
+        curr = head 
+        while curr:
+            newnode = oldtonew[curr]
+            newnode.next = oldtonew[curr.next] if curr.next else None
+            newnode.random = oldtonew[curr.random] if curr.random else None
+            curr = curr.next
         return oldtonew[head]
         

@@ -1,17 +1,21 @@
-class Solution:
-    def isValid(self, s: str) -> bool:
-        stack = []
-        for c in s:
+class Solution(object):
+    def isValid(self, stt):
+        """
+        :type s: str
+        :rtype: bool
+        """
+        s = []
+        for c in stt:
             if c=='(':
-                stack.append(')')
-            elif c=='[':
-                stack.append(']')
-            elif c=='{':
-                stack.append('}')
+                s.append(')')
+            elif c =='{':
+                s.append('}')
+            elif c == '[':
+                s.append(']')
             else:
-                if not stack or stack[-1]!=c:
-                    return False
+                if s and s[-1]==c:
+                    s.pop()
                 else:
-                    stack.pop()
-        return True if not stack else False
+                    return False
+        return True if len(s)==0 else False
         

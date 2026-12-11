@@ -1,16 +1,18 @@
-class Solution:
-    def dailyTemperatures(self, temperatures: List[int]) -> List[int]:
-        res  =[]
+class Solution(object):
+    def dailyTemperatures(self, temperatures):
+        """
+        :type temperatures: List[int]
+        :rtype: List[int]
+        """
         stack = []
+        res = []
         for i in range(len(temperatures)-1,-1,-1):
-            while stack and temperatures[i]>=temperatures[stack[-1]]:
+            while stack and temperatures[i] >= temperatures[stack[-1]]:
                 stack.pop()
-
             if stack:
                 res.append(stack[-1]-i)
             else:
                 res.append(0)
             stack.append(i)
-        res = res[::-1]
-        return res
+        return res[::-1]
         

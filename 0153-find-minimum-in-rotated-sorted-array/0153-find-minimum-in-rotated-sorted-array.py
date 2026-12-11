@@ -1,12 +1,13 @@
 class Solution:
     def findMin(self, nums: list[int]) -> int:
-        l = 0 
+        l = 0
         r = len(nums)-1
+        #res = float("inf")
         while l<r:
             m = (l+r)//2
-            if nums[m] >= nums[r]:
-                l=m+1
-            else:
+            if nums[m]<nums[r]:
                 r=m
+            else:
+                l = m+1
         return nums[l]
         
